@@ -8,6 +8,8 @@ Automatically serves Markdown versions of all WordPress pages and posts. Append 
 
 For example, if your post lives at `https://example.com/hello-world`, visiting `https://example.com/hello-world.md` will return a Markdown version complete with YAML front-matter metadata.
 
+![Page to MD — WordPress post (left) and its Markdown output (right)](assets/page-to-md.png)
+
 ## Features
 
 - **Zero configuration** — activate the plugin and every public post/page instantly gets a `.md` endpoint.
