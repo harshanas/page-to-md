@@ -1,0 +1,15 @@
+{
+    "name": "harshanas/page-to-md",
+    "description": "WordPress plugin that serves Markdown versions of pages and posts via .md URLs.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=7.4",
+        "league/html-to-markdown": "^5.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "PageToMd\\": "includes/"
+        }
+    }
+}
