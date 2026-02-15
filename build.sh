@@ -16,6 +16,7 @@ cp page-to-md.php "$BUILD_DIR/$PLUGIN_SLUG/"
 cp uninstall.php "$BUILD_DIR/$PLUGIN_SLUG/"
 cp composer.json "$BUILD_DIR/$PLUGIN_SLUG/"
 cp composer.lock "$BUILD_DIR/$PLUGIN_SLUG/"
+cp readme.txt "$BUILD_DIR/$PLUGIN_SLUG/"
 cp -r includes "$BUILD_DIR/$PLUGIN_SLUG/"
 cp -r vendor "$BUILD_DIR/$PLUGIN_SLUG/"
 

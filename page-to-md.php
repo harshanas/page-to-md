@@ -10,7 +10,7 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: page-to-md
  * Requires at least: 5.0
- * Tested up to: 6.7
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  *
  * @package PageToMd
@@ -19,16 +19,16 @@
 // ------------------------------------------------------------------
 // Security: Prevent direct file access outside of WordPress.
 // ------------------------------------------------------------------
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit;
 }
 
 // ------------------------------------------------------------------
 // Plugin constants used throughout the codebase.
 // ------------------------------------------------------------------
-define( 'PAGE_TO_MD_VERSION', '1.0.0' );
-define( 'PAGE_TO_MD_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'PAGE_TO_MD_PLUGIN_FILE', __FILE__ );
+define('PAGE_TO_MD_VERSION', '1.0.0');
+define('PAGE_TO_MD_PLUGIN_DIR', plugin_dir_path(__FILE__));
+define('PAGE_TO_MD_PLUGIN_FILE', __FILE__);
 
 // ------------------------------------------------------------------
 // Autoloader: Load Composer dependencies (league/html-to-markdown)
@@ -36,15 +36,15 @@ define( 'PAGE_TO_MD_PLUGIN_FILE', __FILE__ );
 // ------------------------------------------------------------------
 $autoloader = PAGE_TO_MD_PLUGIN_DIR . 'vendor/autoload.php';
 
-if ( ! file_exists( $autoloader ) ) {
-	add_action( 'admin_notices', function () {
+if (!file_exists($autoloader)) {
+	add_action('admin_notices', function () {
 		echo '<div class="notice notice-error"><p>';
 		echo esc_html__(
 			'Page to MD: Composer dependencies are missing. Please run "composer install" in the plugin directory.',
 			'page-to-md'
 		);
 		echo '</p></div>';
-	} );
+	});
 	return;
 }
 
@@ -61,7 +61,7 @@ require_once PAGE_TO_MD_PLUGIN_DIR . 'includes/class-handler.php';
 // ------------------------------------------------------------------
 // Boot: Wire up all hooks when plugins are loaded.
 // ------------------------------------------------------------------
-add_action( 'plugins_loaded', 'page_to_md_init' );
+add_action('plugins_loaded', 'page_to_md_init');
 
 /**
  * Initialise the plugin by instantiating the core components
@@ -69,11 +69,12 @@ add_action( 'plugins_loaded', 'page_to_md_init' );
  *
  * @return void
  */
-function page_to_md_init() {
-	$cache     = new PageToMd\Cache();
+function page_to_md_init()
+{
+	$cache = new PageToMd\Cache();
 	$converter = new PageToMd\Converter();
-	$rewrite   = new PageToMd\Rewrite();
-	$handler   = new PageToMd\Handler( $converter, $cache );
+	$rewrite = new PageToMd\Rewrite();
+	$handler = new PageToMd\Handler($converter, $cache);
 
 	// Register rewrite rules and query variables.
 	$rewrite->register();
@@ -86,7 +87,7 @@ function page_to_md_init() {
 // Activation: Flush rewrite rules so the new .md endpoint works
 // immediately after activation.
 // ------------------------------------------------------------------
-register_activation_hook( PAGE_TO_MD_PLUGIN_FILE, 'page_to_md_activate' );
+register_activation_hook(PAGE_TO_MD_PLUGIN_FILE, 'page_to_md_activate');
 
 /**
  * Runs on plugin activation.
@@ -94,7 +95,8 @@ register_activation_hook( PAGE_TO_MD_PLUGIN_FILE, 'page_to_md_activate' );
  *
  * @return void
  */
-function page_to_md_activate() {
+function page_to_md_activate()
+{
 	$rewrite = new PageToMd\Rewrite();
 	$rewrite->add_rewrite_rules();
 	flush_rewrite_rules();
@@ -104,7 +106,7 @@ function page_to_md_activate() {
 // Deactivation: Remove custom rewrite rules by flushing the
 // stored rules so they no longer contain our additions.
 // ------------------------------------------------------------------
-register_deactivation_hook( PAGE_TO_MD_PLUGIN_FILE, 'page_to_md_deactivate' );
+register_deactivation_hook(PAGE_TO_MD_PLUGIN_FILE, 'page_to_md_deactivate');
 
 /**
  * Runs on plugin deactivation.
@@ -112,6 +114,7 @@ register_deactivation_hook( PAGE_TO_MD_PLUGIN_FILE, 'page_to_md_deactivate' );
  *
  * @return void
  */
-function page_to_md_deactivate() {
+function page_to_md_deactivate()
+{
 	flush_rewrite_rules();
 }
