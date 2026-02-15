@@ -1,0 +1,59 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build zip and create release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      - name: Install Composer dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Extract version and build zip
+        id: build
+        run: |
+          PLUGIN_SLUG="page-to-md"
+          VERSION=$(php -r "preg_match('/Version:\s*([0-9.]+)/', file_get_contents('${PLUGIN_SLUG}.php'), \$m); echo \$m[1];")
+          ZIP_NAME="${PLUGIN_SLUG}-${VERSION}.zip"
+
+          echo "Building ${ZIP_NAME}..."
+
+          mkdir -p build/${PLUGIN_SLUG}
+
+          cp page-to-md.php build/${PLUGIN_SLUG}/
+          cp uninstall.php build/${PLUGIN_SLUG}/
+          cp composer.json build/${PLUGIN_SLUG}/
+          cp composer.lock build/${PLUGIN_SLUG}/
+          cp -r includes build/${PLUGIN_SLUG}/
+          cp -r vendor build/${PLUGIN_SLUG}/
+
+          cd build
+          zip -r "../${ZIP_NAME}" "${PLUGIN_SLUG}"
+          cd ..
+
+          rm -rf build
+
+          echo "zip_name=${ZIP_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.build.outputs.zip_name }}
+          generate_release_notes: true

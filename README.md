@@ -32,9 +32,27 @@ For example, if your post lives at `https://example.com/hello-world`, visiting `
 
 ## Installation
 
-1. Upload the `page-to-md` folder to the `/wp-content/plugins/` directory, or install directly through the WordPress plugin screen.
-2. Activate the plugin through the **Plugins** screen in WordPress.
-3. That's it! Append `.md` to any post or page URL to get the Markdown version.
+### Download from GitHub (recommended)
+
+1. Go to the [Releases](../../releases) page and download the latest `.zip` file.
+2. Upload the zip via **Plugins → Add New → Upload Plugin** in WordPress, or extract the `page-to-md` folder into `/wp-content/plugins/`.
+3. Activate the plugin through the **Plugins** screen in WordPress.
+4. That's it! Append `.md` to any post or page URL to get the Markdown version.
+
+### From source
+
+The release zip includes all required dependencies. If you clone the repository directly, you'll need to install them yourself:
+
+1. Clone the repository into `/wp-content/plugins/`:
+   ```bash
+   git clone https://github.com/harshanas/page-to-md.git
+   ```
+2. Install Composer dependencies:
+   ```bash
+   cd page-to-md
+   composer install --no-dev
+   ```
+3. Activate the plugin through the **Plugins** screen in WordPress.
 
 ## Frequently Asked Questions
 
